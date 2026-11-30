@@ -1,3 +1,10 @@
+# [1.8.0-alpha.3](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0-alpha.2...v1.8.0-alpha.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* take Debian security updates in the final image ([fb998e4](https://github.com/Novanglus96/LenoreFin/commit/fb998e41e472e9302b4512c1942334b0fb224c9c))
+
 # [1.8.0-alpha.2](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0-alpha.1...v1.8.0-alpha.2) (2026-11-24)
 
 
