@@ -8,19 +8,16 @@ on:
         description: "Release tag to announce (e.g. v1.6.1)"
         required: true
 jobs:
-  # 🔴 DELIBERATELY STILL DRY. scripts/post_to_patreon.py POSTs to
-  # /api/oauth2/v2/posts, but Patreon's public API v2 is READ-ONLY for posts —
-  # there is no credential that makes this work, so it has 404'd since v1.6.1
-  # (2026-05-28) while reporting green behind continue-on-error. Kept as a
-  # visible marker that the integration is owed a rewrite (own job off the
-  # critical path, re-runnable by tag, deduped by an announced/patreon/vX.Y.Z
-  # marker tag). Dry means it cannot fail a release in the meantime.
+  # Patreon's API is read-only for posts, so this does not post: lenore-ci
+  # opens a forge issue on this repo holding a paste-ready post (built from
+  # scripts/reddit_post_template.md). Post it by hand, then close the issue.
+  # Runs for every stable release, patches included; prereleases are skipped.
   patreon:
     uses: lenore/lenore-ci/.forgejo/workflows/announce.yml@v1
     with:
       tag: ${{ github.event.release.tag_name || inputs.tag }}
       target: patreon
-      dry_run: true
+      dry_run: false
     secrets: inherit
   reddit:
     uses: lenore/lenore-ci/.forgejo/workflows/announce.yml@v1
