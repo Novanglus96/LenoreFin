@@ -1,3 +1,11 @@
+## [1.8.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0...v1.8.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** drop unused vite-plugin-html (domutils CVE-2026-145164/145165) ([19f5b4f](https://github.com/Novanglus96/LenoreFin/commit/19f5b4f382a86d5b892f9a21d3235c1e6808e7c8))
+* **security:** bump Django to 5.2.20 and apply Debian security updates ([38e9b62](https://github.com/Novanglus96/LenoreFin/commit/38e9b62da571b0a8c45412c8854d4e82978c44ab)), closes [#46](https://github.com/Novanglus96/LenoreFin/issues/46)
+
 # [1.8.0](https://github.com/Novanglus96/LenoreFin/compare/v1.7.0...v1.8.0) (2026-11-24)
 
 
