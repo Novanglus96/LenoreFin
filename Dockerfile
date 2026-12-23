@@ -58,8 +58,9 @@ FROM python:3.11.18-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f279
 
 LABEL maintainer="John Adams"
 
-# Install nginx, supervisord, and runtime deps
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install nginx, supervisord, and runtime deps. The upgrade pulls Debian
+# security fixes newer than the base image (the scan fails on fixable ones).
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     nginx \
     supervisor \
     netcat-openbsd \
