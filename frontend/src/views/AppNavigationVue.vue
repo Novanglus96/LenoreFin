@@ -1,6 +1,22 @@
 <template>
   <div>
-    <v-app-bar color="surface" density="compact">
+    <v-app-bar
+      color="surface"
+      density="compact"
+      :style="instanceBarStyle"
+      :extension-height="showInstanceBand ? 22 : undefined"
+    >
+      <!-- Mobile has no room for the chip, so the name rides in a band below -->
+      <template v-slot:extension v-if="showInstanceBand">
+        <v-sheet
+          :color="instanceColor"
+          class="w-100 h-100 d-flex align-center justify-center text-caption font-weight-bold"
+          data-testid="instance-band"
+        >
+          <v-icon icon="mdi-home-account" size="small" class="mr-1"></v-icon>
+          {{ instanceName }}
+        </v-sheet>
+      </template>
       <template v-slot:prepend>
         <v-menu v-if="isMobile" width="200">
           <template v-slot:activator="{ props }">
@@ -77,6 +93,17 @@
         </v-menu>
         <v-img :width="132" aspect-ratio="1/1" cover src="logov2.png"></v-img>
       </template>
+      <v-chip
+        v-if="hasInstance && !isMobile"
+        :color="instanceColor"
+        variant="flat"
+        size="small"
+        prepend-icon="mdi-home-account"
+        class="ml-2 font-weight-bold"
+        data-testid="instance-chip"
+      >
+        {{ instanceName }}
+      </v-chip>
       <v-app-bar-title v-if="!isMobile">
         <span class="text-caption font-weight-bold">v{{ version }}</span>
       </v-app-bar-title>
@@ -371,6 +398,7 @@
   import { useThemeStore } from "@/stores/themeStore";
   import { useAuthStore } from "@/stores/auth";
   import { useOnlineStatus } from "@/composables/useOnlineStatus";
+  import { useInstance } from "@/composables/instanceComposable";
 
   const route = useRoute();
   const editorOpen = ref(false);
@@ -396,6 +424,13 @@
   const { messages, markRead, deleteAll } = useMessages();
   const { mdAndUp, smAndDown } = useDisplay();
   const isMobile = smAndDown;
+  const { instanceName, instanceColor, hasInstance } = useInstance();
+  const showInstanceBand = computed(() => hasInstance.value && isMobile.value);
+  const instanceBarStyle = computed(() =>
+    hasInstance.value && !isMobile.value
+      ? { borderBottom: `4px solid ${instanceColor.value}` }
+      : undefined,
+  );
   const authStore = useAuthStore();
   const nav_toggle = ref(true);
   const { isOnline } = useOnlineStatus();

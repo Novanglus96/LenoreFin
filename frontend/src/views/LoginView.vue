@@ -2,9 +2,30 @@
   <v-container class="fill-height" fluid>
     <v-row align="center" justify="center">
       <v-col cols="12" sm="8" md="4">
-        <v-card class="pa-6" elevation="4" rounded="lg">
+        <v-card
+          class="pa-6"
+          elevation="4"
+          rounded="lg"
+          :style="
+            hasInstance
+              ? { borderTop: `6px solid ${instanceColor}` }
+              : undefined
+          "
+        >
           <div class="d-flex justify-center mb-4">
             <v-img src="/logov2.png" max-width="150" />
+          </div>
+          <div v-if="hasInstance" class="d-flex justify-center mb-4">
+            <v-chip
+              :color="instanceColor"
+              variant="flat"
+              size="large"
+              prepend-icon="mdi-home-account"
+              class="font-weight-bold"
+              data-testid="instance-chip"
+            >
+              {{ instanceName }}
+            </v-chip>
           </div>
 
           <v-form @submit.prevent="handleLogin">
@@ -56,10 +77,12 @@
   import { ref } from "vue";
   import { useRouter, useRoute } from "vue-router";
   import { useAuthStore } from "@/stores/auth";
+  import { useInstance } from "@/composables/instanceComposable";
 
   const router = useRouter();
   const route = useRoute();
   const authStore = useAuthStore();
+  const { instanceName, instanceColor, hasInstance } = useInstance();
 
   const username = ref("");
   const password = ref("");
