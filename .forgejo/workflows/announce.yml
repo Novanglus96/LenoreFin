@@ -7,6 +7,7 @@ on:
       tag:
         description: "Release tag to announce (e.g. v1.6.1)"
         required: true
+        type: string
 jobs:
   # Patreon's API is read-only for posts, so this does not post: lenore-ci
   # opens a forge issue on this repo holding a paste-ready post (built from
