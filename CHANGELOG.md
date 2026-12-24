@@ -1,3 +1,10 @@
+# [1.9.0-alpha.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.2-alpha.1...v1.9.0-alpha.1) (2026-12-24)
+
+
+### Features
+
+* show instance name and colour to tell deployments apart ([2a3832f](https://github.com/Novanglus96/LenoreFin/commit/2a3832fbcfb4482ceb18b61bba9717ba438402d8))
+
 ## [1.8.2-alpha.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.1...v1.8.2-alpha.1) (2026-12-24)
 
 
