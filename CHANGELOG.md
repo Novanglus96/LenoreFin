@@ -1,3 +1,15 @@
+# [1.9.0](https://github.com/Novanglus96/LenoreFin/compare/v1.8.1...v1.9.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* take Debian security updates in the final image ([fb998e4](https://github.com/Novanglus96/LenoreFin/commit/fb998e41e472e9302b4512c1942334b0fb224c9c))
+
+
+### Features
+
+* show instance name and colour to tell deployments apart ([2a3832f](https://github.com/Novanglus96/LenoreFin/commit/2a3832fbcfb4482ceb18b61bba9717ba438402d8))
+
 # [1.9.0-rc.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.1...v1.9.0-rc.1) (2026-12-24)
 
 
