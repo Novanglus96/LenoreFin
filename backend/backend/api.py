@@ -46,6 +46,7 @@ from planning.api.routers.savings_plan import savings_plan_router
 from planning.api.routers.detected_recurring import router as detected_recurring_router
 from administration.api.views.push_subscription import push_router
 from administration.api.routers.health import health_router
+from administration.api.views.instance import instance_router
 from administration.api.routers.backup import backup_router
 from administration.api.routers.logs import router as logs_router
 from reports.api.routers.report import report_router
@@ -103,6 +104,7 @@ api.add_router("/planning/savings-plan", savings_plan_router)
 api.add_router("/planning/detected-recurring", detected_recurring_router)
 api.add_router("/administration/push", push_router)
 api.add_router("/administration/health", health_router)
+api.add_router("/administration/instance", instance_router)
 api.add_router("/administration/backups", backup_router)
 api.add_router("/administration/logs", logs_router)
 api.add_router("/reports", report_router)
