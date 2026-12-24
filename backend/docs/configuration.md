@@ -40,6 +40,17 @@ These variables create the initial admin user on first startup. They are only us
 | `VITE_API_KEY` | Yes | — | API key embedded into the frontend at build time. Must match the key you create in the admin panel under **Auth → API Keys**. |
 | `TIMEZONE` | No | `UTC` | Server timezone (e.g. `America/New_York`). Affects scheduled tasks and date display. |
 
+## Instance Identity
+
+Running more than one LenoreFin (one per family member, say)? Give each deployment a name and colour so you can tell at a glance which one you are on. The name shows as a coloured chip on the login card and in the top bar, the bar gets a stripe in that colour, and the browser tab reads `<name> · LenoreFin`. Leave `INSTANCE_NAME` unset and nothing changes.
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `INSTANCE_NAME` | No | — | Short label for this deployment, e.g. `Mom` or `John & Danielle`. Capped at 40 characters. |
+| `INSTANCE_COLOR` | No | `#06966A` | Hex colour (`#RGB` or `#RRGGBB`) for the chip and stripe. Anything else falls back to the default. |
+
+These are read from the backend environment at request time, not from the database, so restoring one instance's backup into another does not carry its name across. Restart the backend after changing them; no frontend rebuild is needed.
+
 ## Push Notifications
 
 Browser Web Push is opt-in. Leave these unset to disable push entirely.
