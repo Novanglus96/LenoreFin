@@ -525,6 +525,15 @@ version.
 </li>
       
         <li class="md-nav__item">
+  <a href="#instance-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instance Identity
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#push-notifications" class="md-nav__link">
     <span class="md-ellipsis">
       Push Notifications
@@ -871,6 +880,15 @@ version.
 </li>
       
         <li class="md-nav__item">
+  <a href="#instance-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instance Identity
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#push-notifications" class="md-nav__link">
     <span class="md-ellipsis">
       Push Notifications
@@ -1066,6 +1084,33 @@ version.
 </tr>
 </tbody>
 </table>
+<h2 id="instance-identity">Instance Identity</h2>
+<p>Running more than one LenoreFin (one per family member, say)? Give each deployment a name and colour so you can tell at a glance which one you are on. The name shows as a coloured chip on the login card and in the top bar, the bar gets a stripe in that colour, and the browser tab reads <code>&lt;name&gt; · LenoreFin</code>. Leave <code>INSTANCE_NAME</code> unset and nothing changes.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSTANCE_NAME</code></td>
+<td>No</td>
+<td>—</td>
+<td>Short label for this deployment, e.g. <code>Mom</code> or <code>John &amp; Danielle</code>. Capped at 40 characters.</td>
+</tr>
+<tr>
+<td><code>INSTANCE_COLOR</code></td>
+<td>No</td>
+<td><code>#06966A</code></td>
+<td>Hex colour (<code>#RGB</code> or <code>#RRGGBB</code>) for the chip and stripe. Anything else falls back to the default.</td>
+</tr>
+</tbody>
+</table>
+<p>These are read from the backend environment at request time, not from the database, so restoring one instance's backup into another does not carry its name across. Restart the backend after changing them; no frontend rebuild is needed.</p>
 <h2 id="push-notifications">Push Notifications</h2>
 <p>Browser Web Push is opt-in. Leave these unset to disable push entirely.</p>
 <table>
