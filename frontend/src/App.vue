@@ -76,11 +76,13 @@
   import { useQueryClient } from "@tanstack/vue-query";
   import { useRealtimeSync } from "@/composables/useRealtimeSync";
   import LogoLoader from "./components/LogoLoader.vue";
+  import { useInstanceTitle } from "@/composables/instanceComposable";
 
   const { backendReady } = useBackendReady();
   const queryClient = useQueryClient();
   const { isOnline } = useOnlineStatus();
   useRealtimeSync();
+  useInstanceTitle();
   const showOfflineBanner = computed(() => !isOnline.value);
 
   watch(isOnline, online => {

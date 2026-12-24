@@ -1,3 +1,53 @@
+# [1.9.0-beta.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.1...v1.9.0-beta.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* take Debian security updates in the final image ([fb998e4](https://github.com/Novanglus96/LenoreFin/commit/fb998e41e472e9302b4512c1942334b0fb224c9c))
+
+
+### Features
+
+* show instance name and colour to tell deployments apart ([2a3832f](https://github.com/Novanglus96/LenoreFin/commit/2a3832fbcfb4482ceb18b61bba9717ba438402d8))
+
+# [1.9.0-alpha.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.2-alpha.1...v1.9.0-alpha.1) (2026-12-24)
+
+
+### Features
+
+* show instance name and colour to tell deployments apart ([2a3832f](https://github.com/Novanglus96/LenoreFin/commit/2a3832fbcfb4482ceb18b61bba9717ba438402d8))
+
+## [1.8.2-alpha.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.1...v1.8.2-alpha.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* take Debian security updates in the final image ([fb998e4](https://github.com/Novanglus96/LenoreFin/commit/fb998e41e472e9302b4512c1942334b0fb224c9c))
+
+## [1.8.1](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0...v1.8.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** drop unused vite-plugin-html (domutils CVE-2026-145164/145165) ([19f5b4f](https://github.com/Novanglus96/LenoreFin/commit/19f5b4f382a86d5b892f9a21d3235c1e6808e7c8))
+* **security:** bump Django to 5.2.20 and apply Debian security updates ([38e9b62](https://github.com/Novanglus96/LenoreFin/commit/38e9b62da571b0a8c45412c8854d4e82978c44ab)), closes [#46](https://github.com/Novanglus96/LenoreFin/issues/46)
+
+# [1.8.0](https://github.com/Novanglus96/LenoreFin/compare/v1.7.0...v1.8.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* accept the one scan finding that is pip's SBOM, not code ([e3e9edc](https://github.com/Novanglus96/LenoreFin/commit/e3e9edcbe1f198638b0c4492f96d32bc0cd14568))
+* clear the fixable vulnerabilities the PR scan reports ([abc20e6](https://github.com/Novanglus96/LenoreFin/commit/abc20e619a44066a907c7ffcfab5c249f7f83797))
+* scope the pip SBOM exception by package version ([0654347](https://github.com/Novanglus96/LenoreFin/commit/0654347db8ea82adedd764fae3602f9f89d5004c))
+* stop the sync socket spawning reconnect loops it cannot stop ([49b68af](https://github.com/Novanglus96/LenoreFin/commit/49b68afe53382ee7f9f4238069ab31b8bd6f778a))
+* upgrade the setuptools the base image ships ([8358bbc](https://github.com/Novanglus96/LenoreFin/commit/8358bbc8acabcbcffc3aacb172f22b47f11787fa))
+
+
+### Features
+
+* plan next year's savings bucket by bucket, and accept it into the transfers ([9b6bcfb](https://github.com/Novanglus96/LenoreFin/commit/9b6bcfbc7a1da3e395bb5552672b419143479bbe))
+
 # [1.8.0-rc.1](https://github.com/Novanglus96/LenoreFin/compare/v1.7.0...v1.8.0-rc.1) (2026-11-24)
 
 
@@ -29,6 +79,13 @@
 ### Features
 
 * plan next year's savings bucket by bucket, and accept it into the transfers ([9b6bcfb](https://github.com/Novanglus96/LenoreFin/commit/9b6bcfbc7a1da3e395bb5552672b419143479bbe))
+
+# [1.8.0-alpha.3](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0-alpha.2...v1.8.0-alpha.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* take Debian security updates in the final image ([fb998e4](https://github.com/Novanglus96/LenoreFin/commit/fb998e41e472e9302b4512c1942334b0fb224c9c))
 
 # [1.8.0-alpha.2](https://github.com/Novanglus96/LenoreFin/compare/v1.8.0-alpha.1...v1.8.0-alpha.2) (2026-11-24)
 
