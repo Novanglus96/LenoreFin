@@ -58,8 +58,14 @@ FROM python:3.11.18-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f279
 
 LABEL maintainer="John Adams"
 
-# Install nginx, supervisord, and runtime deps
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install nginx, supervisord, and runtime deps.
+# `apt-get upgrade` takes Debian's security updates for packages already in the
+# base. The pinned base's digest can lag oldstable-security by days: on
+# 2026-11-29 even the newest python:3.11-slim-bookworm still shipped the
+# vulnerable libpam, libzstd1 and zlib1g, so bumping the digest would not have
+# fixed the scan. This floats exactly as much as the unpinned install below.
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
     nginx \
     supervisor \
     netcat-openbsd \
